@@ -18,19 +18,28 @@ export class Migrator {
     // Step 1: Update dependencies
     await this.updateDependencies(target);
     
-    // Step 2: Transform code files
+    // Step 2: Transform code files in parallel
     const transformer = this.getTransformer(target);
     if (transformer) {
       const files = await this.getFilesToTransform(target);
       
-      for (const file of files) {
-        const result = await transformer.transform(file);
-        results.push(result);
-        
-        // Apply changes if not dry run
-        if (!this.config.dryRun && result.success) {
-          await fs.writeFile(result.filePath, result.transformedContent, 'utf-8');
-        }
+      // Process files in parallel (max 10 concurrent)
+      const batchSize = 10;
+      for (let i = 0; i < files.length; i += batchSize) {
+        const batch = files.slice(i, i + batchSize);
+        const batchResults = await Promise.all(
+          batch.map(async (file) => {
+            const result = await transformer.transform(file);
+            
+            // Apply changes if not dry run
+            if (!this.config.dryRun && result.success) {
+              await fs.writeFile(result.filePath, result.transformedContent, 'utf-8');
+            }
+            
+            return result;
+          })
+        );
+        results.push(...batchResults);
       }
     }
     

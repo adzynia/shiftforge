@@ -5,6 +5,7 @@ import { scan } from './commands/scan';
 import { run } from './commands/run';
 import { validate } from './commands/validate';
 import { pr } from './commands/pr';
+import { wizard } from './commands/wizard';
 
 const program = new Command();
 
@@ -44,5 +45,10 @@ program
   .option('-b, --base <branch>', 'Base branch', 'main')
   .option('--push', 'Push to remote')
   .action(pr);
+
+program
+  .command('wizard')
+  .description('Interactive wizard for guided migration setup')
+  .action(wizard);
 
 program.parse();
