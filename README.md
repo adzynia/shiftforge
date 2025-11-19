@@ -1,17 +1,35 @@
 # 🔨 ShiftForge
 
-**Autonomous Code Migration Assistant** - Analyze, transform, and migrate codebases automatically with AI-powered agents.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-green.svg)](https://nodejs.org/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-ShiftForge is a CLI tool and local service that automatically generates migration pull requests for framework upgrades, runtime updates, and library migrations.
+**Autonomous Code Migration Assistant** - Analyze, transform, and migrate codebases automatically with AI-powered intelligence.
+
+ShiftForge is a CLI tool and local service that automatically generates migration pull requests for framework upgrades, runtime updates, and library migrations. Powered by Claude Sonnet 4.5 for intelligent code analysis and recommendations.
+
+> 🚀 **Portfolio Project** - Demonstrating AST transformations, multi-agent AI orchestration, and automated code migration techniques.
+
+## 🌟 Highlights
+
+- 🤖 **AI-Powered Analysis** - Claude Sonnet 4.5 provides deep code insights, security analysis, and migration recommendations
+- 🎯 **AST-Based Transformations** - Precise code modifications preserving formatting and comments
+- 🔄 **Multi-Agent Architecture** - Analyzer, Migrator, Validator, and PR Generator agents work autonomously
+- ✅ **Iterative Validation** - Automatically fix issues with test, lint, and type checking
+- 📦 **Production Ready** - TypeScript, comprehensive tests, and extensive documentation
 
 ## ✨ Features
 
+### Core Capabilities
 - 🔍 **Static Code Analysis** - Detect framework versions, dependencies, and migration opportunities
-- 🤖 **Multi-Agent Pipeline** - Analyzer, Migrator, Validator, and PR Generator agents work together
-- 🎯 **AST-Based Transformations** - Precise code modifications using Abstract Syntax Trees
-- ✅ **Automated Validation** - Run tests, lints, and type checks with iterative repair
-- 📦 **PR Generation** - Create migration branches with detailed pull request descriptions
-- 🌐 **MCP Server** - Optional REST API for editor integrations
+- 🤖 **AI-Powered Intelligence** - Claude Sonnet 4.5 analyzes code for technical debt, security issues, and optimal migration paths
+- 🎯 **AST-Based Transformations** - Precise code modifications using Abstract Syntax Trees (ts-morph, jscodeshift)
+- ✅ **Automated Validation** - Run tests, lints, and type checks with iterative auto-repair
+- 📦 **PR Generation** - Create migration branches with AI-generated, detailed pull request descriptions
+- 🌐 **MCP Server** - REST API for editor integrations and CI/CD pipelines
+- 🎨 **Interactive Wizard** - Step-by-step guided migration with preview and rollback
+- ⚡ **Parallel Processing** - Fast file processing with configurable concurrency
 
 ## 🚀 Supported Migrations
 
@@ -43,7 +61,43 @@ npm run build
 npm link
 ```
 
-## 📖 Usage
+## 📖 Quick Start
+
+### AI-Powered Analysis (Recommended)
+
+Get intelligent insights about your codebase:
+
+```bash
+# Analyze with AI (requires ANTHROPIC_API_KEY)
+shiftforge ai-scan --path ./my-project
+
+# Save full AI report
+shiftforge ai-scan --path ./my-project --output ai-report.json
+```
+
+**What you get:**
+- 🔍 Deep code analysis (technical debt, security vulnerabilities, performance issues)
+- 🎯 Smart migration suggestions with effort estimates and benefits
+- 💡 Actionable recommendations prioritized by impact
+- ⚠️ Risk analysis with mitigation strategies
+
+> See [AI_FEATURES.md](AI_FEATURES.md) for setup instructions and detailed capabilities.
+
+### Interactive Wizard
+
+Let ShiftForge guide you through the migration:
+
+```bash
+shiftforge wizard
+```
+
+The wizard will:
+1. Analyze your project
+2. Suggest available migrations
+3. Let you configure options
+4. Preview changes before applying
+5. Execute migration with validation
+6. Optionally create a PR
 
 ### CLI Commands
 
@@ -260,21 +314,34 @@ npm run build
 
 ## 🎯 Roadmap
 
-- [ ] **LLM Integration** - Claude/GPT-4 for intelligent transformations
+- [x] **AI Integration** - Claude Sonnet 4.5 for intelligent analysis ✅
+- [x] **Interactive Wizard** - Guided migration experience ✅
+- [x] **Parallel Processing** - Fast concurrent file processing ✅
+- [x] **Integration Tests** - Comprehensive test coverage ✅
 - [ ] **More Migrations**
   - [ ] Python 2 → Python 3
   - [ ] Java 8 → Java 17
   - [ ] Vue 2 → Vue 3
   - [ ] Webpack → Vite
-- [ ] **GitHub Actions Integration** - Automated PR creation
+- [ ] **GitHub Actions Integration** - Automated PR creation in CI
 - [ ] **VS Code Extension** - Editor integration
-- [ ] **Multi-file Refactoring** - Complex cross-file changes
-- [ ] **Custom Migration Rules** - User-defined transformations
-- [ ] **Rollback Support** - Automated rollback on failures
+- [ ] **Custom Migration Rules** - User-defined transformations via config
+- [ ] **Rollback Support** - One-command rollback on failures
+- [ ] **Codebase Learning** - Train on your codebase patterns
+
+## 💻 Tech Stack
+
+- **Language**: TypeScript 5.3
+- **AST Parsing**: ts-morph, jscodeshift, @babel/parser
+- **AI**: Anthropic Claude API (Sonnet 4.5)
+- **CLI**: Commander.js, chalk, ora, prompts
+- **Git**: simple-git
+- **Testing**: Jest, ts-jest
+- **Build**: TypeScript compiler
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
@@ -282,22 +349,33 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community guidelines.
+
 ## 📄 License
 
-MIT License - see [LICENSE](LICENSE) file for details
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
-- Built with TypeScript, Commander.js, and ts-morph
-- Inspired by codemods and automated refactoring tools
-- Powered by AST transformations for precise code changes
+- Built with TypeScript, Commander.js, ts-morph, and jscodeshift
+- AI powered by Anthropic Claude Sonnet 4.5
+- Inspired by Facebook's jscodeshift and Google's Refaster
+- AST transformation techniques from the codemods community
 
-## 📞 Support
+## 📚 Documentation
 
-- 🐛 [Report Issues](https://github.com/yourusername/shiftforge/issues)
-- 💬 [Discussions](https://github.com/yourusername/shiftforge/discussions)
-- 📧 Email: support@shiftforge.dev
+- [AI Features Guide](AI_FEATURES.md) - Complete AI capabilities and setup
+- [Architecture Documentation](ARCHITECTURE.md) - Technical design and decisions
+- [Quick Start Guide](QUICKSTART.md) - Get started in 5 minutes
+- [Contributing Guidelines](CONTRIBUTING.md) - How to contribute
+
+## 📞 Contact & Support
+
+- 🐛 [Report Issues](https://github.com/andrii/shiftforge/issues)
+- 💬 [Discussions](https://github.com/andrii/shiftforge/discussions)
+- 📧 Email: andrii@example.com
+- 🔗 Portfolio: [andrii.dev](https://andrii.dev)
 
 ---
 
-**Made with ❤️ by the ShiftForge team**
+**Built as a portfolio project demonstrating advanced TypeScript, AST manipulation, AI integration, and automated code transformation.**

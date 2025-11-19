@@ -20,10 +20,29 @@
     "code-transformation",
     "ast",
     "automation",
-    "cli"
+    "cli",
+    "codemod",
+    "refactoring",
+    "typescript",
+    "ai",
+    "llm",
+    "claude",
+    "node-upgrade",
+    "framework-migration",
+    "ast-transformation",
+    "code-migration",
+    "developer-tools"
   ],
   "author": "Andrii",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andrii/shiftforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andrii/shiftforge/issues"
+  },
+  "homepage": "https://github.com/andrii/shiftforge#readme",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.20.0",
     "@babel/parser": "^7.23.9",
