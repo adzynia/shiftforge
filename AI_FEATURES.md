@@ -1,8 +1,15 @@
 # 🤖 AI-Powered Features with Claude
 
-ShiftForge now includes intelligent code analysis powered by **Claude 3.5 Sonnet**!
+ShiftForge now includes intelligent code analysis powered by **Claude Sonnet 4.5** (the latest and most advanced model)!
 
 ## ✨ What AI Can Do
+
+**Powered by Claude Sonnet 4.5** - Released September 2025, this is Anthropic's most advanced model with:
+- 🧠 Improved code reasoning and understanding
+- 🎯 More accurate migration suggestions  
+- 🔍 Better security vulnerability detection
+- ⚡ Faster response times than 3.5 Sonnet
+- 📊 Same pricing, better intelligence
 
 ### 1. **Deep Code Analysis** 🔍
 - Identify technical debt and deprecated patterns
@@ -217,9 +224,10 @@ console.log(fixes.data.fixes);
 
 ## 💰 Cost & Rate Limits
 
-**Claude 3.5 Sonnet Pricing:**
+**Claude Sonnet 4.5 Pricing:**
 - Input: $3 per million tokens (~750K words)
 - Output: $15 per million tokens
+- Same pricing as 3.5 Sonnet but with better intelligence!
 
 **Typical Usage:**
 - One `ai-scan`: ~2000 tokens = $0.006 (less than 1 cent)
@@ -404,5 +412,20 @@ Let us know what would help!
 
 ---
 
-**Powered by Claude 3.5 Sonnet** 🤖✨
-*The smartest AI for code understanding*
+**Powered by Claude Sonnet 4.5** 🤖✨
+*The latest and smartest AI for code understanding*
+
+### Model Configuration
+
+Want to use a different model?
+
+```bash
+# Use latest Sonnet 4.5 (default)
+export CLAUDE_MODEL=claude-sonnet-4-5-20250929
+
+# Use previous 3.5 Sonnet (more stable)
+export CLAUDE_MODEL=claude-3-5-sonnet-20241022
+
+# Use Haiku (faster, cheaper)
+export CLAUDE_MODEL=claude-3-5-haiku-20241022
+```

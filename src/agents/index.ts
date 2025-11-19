@@ -13,14 +13,17 @@ import { AgentResponse, AnalysisResult, MigrationTarget } from '../types';
 
 export class AgentOrchestrator {
   private client: Anthropic;
-  private model = 'claude-3-5-sonnet-20241022';
+  private model: string;
 
-  constructor(apiKey?: string) {
+  constructor(apiKey?: string, model?: string) {
     const key = apiKey || process.env.ANTHROPIC_API_KEY;
     if (!key) {
       throw new Error('ANTHROPIC_API_KEY not provided. Set environment variable or pass to constructor.');
     }
     this.client = new Anthropic({ apiKey: key });
+    
+    // Use provided model, env var, or default to latest Sonnet 4.5
+    this.model = model || process.env.CLAUDE_MODEL || 'claude-sonnet-4-5-20250929';
   }
 
   /**
