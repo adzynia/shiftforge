@@ -6,6 +6,7 @@ import { run } from './commands/run';
 import { validate } from './commands/validate';
 import { pr } from './commands/pr';
 import { wizard } from './commands/wizard';
+import { aiScan } from './commands/ai-scan';
 
 const program = new Command();
 
@@ -50,5 +51,12 @@ program
   .command('wizard')
   .description('Interactive wizard for guided migration setup')
   .action(wizard);
+
+program
+  .command('ai-scan')
+  .description('AI-powered code analysis with Claude (requires ANTHROPIC_API_KEY)')
+  .option('-p, --path <path>', 'Project path', process.cwd())
+  .option('-o, --output <file>', 'Output analysis to JSON file')
+  .action(aiScan);
 
 program.parse();
