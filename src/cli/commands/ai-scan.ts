@@ -150,17 +150,39 @@ export async function aiScan(options: AIScanOptions) {
           if (typeof rec === 'string') {
             console.log(chalk.cyan(`${index + 1}. ${rec}`));
           } else if (typeof rec === 'object' && rec !== null) {
-            // If it's an object, display it nicely
-            console.log(chalk.cyan(`${index + 1}. ${rec.title || rec.recommendation || 'Recommendation'}`));
-            if (rec.description) {
+            // Display the main recommendation text
+            const mainText = rec.action || rec.title || rec.recommendation || rec.description || 'Recommendation';
+            console.log(chalk.cyan(`${index + 1}. ${mainText}`));
+            
+            // Show priority if available
+            if (rec.priority) {
+              const priorityColor = rec.priority === 'critical' ? chalk.red :
+                                    rec.priority === 'high' ? chalk.yellow :
+                                    chalk.gray;
+              console.log(`   Priority: ${priorityColor(rec.priority)}`);
+            }
+            
+            // Show category if available
+            if (rec.category) {
+              console.log(chalk.gray(`   Category: ${rec.category}`));
+            }
+            
+            // Show implementation details if available
+            if (rec.implementation) {
+              console.log(chalk.green(`   Implementation: ${rec.implementation}`));
+            }
+            
+            // Show description/details if available
+            if (rec.description && rec.description !== mainText) {
               console.log(chalk.gray(`   ${rec.description}`));
             }
             if (rec.details) {
               console.log(chalk.gray(`   Details: ${rec.details}`));
             }
-            // Fallback: show full object as JSON if structure is different
-            if (!rec.title && !rec.recommendation && !rec.description) {
-              console.log(chalk.gray(`   ${JSON.stringify(rec, null, 2)}`));
+            
+            // Show reason if available
+            if (rec.reason) {
+              console.log(chalk.gray(`   Reason: ${rec.reason}`));
             }
           }
         });
