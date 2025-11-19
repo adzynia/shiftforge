@@ -29,7 +29,7 @@ The `src/agents/index.ts` currently has stubs. Implement:
 // Connect to Claude/GPT-4
 async analyzeWithAI(codeContext: string, migrationTarget: string) {
   const response = await this.client.messages.create({
-    model: "claude-3-5-sonnet-20241022",
+    model: "claude-sonnet-4-5-20250929",
     max_tokens: 4096,
     messages: [{
       role: "user",

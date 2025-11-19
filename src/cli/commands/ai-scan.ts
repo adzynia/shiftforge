@@ -221,7 +221,7 @@ export async function aiScan(options: AIScanOptions) {
     }
 
     console.log(chalk.bold.cyan('\n✨ Analysis complete!\n'));
-    console.log(chalk.gray('Powered by Claude 3.5 Sonnet'));
+    console.log(chalk.gray('Powered by Claude Sonnet 4.5'));
     
   } catch (error: any) {
     spinner.fail(chalk.red('Analysis failed'));

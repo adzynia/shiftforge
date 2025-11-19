@@ -8,7 +8,7 @@ ShiftForge now includes intelligent code analysis powered by **Claude Sonnet 4.5
 - 🧠 Improved code reasoning and understanding
 - 🎯 More accurate migration suggestions  
 - 🔍 Better security vulnerability detection
-- ⚡ Faster response times than 3.5 Sonnet
+- ⚡ Faster response times than previous versions
 - 📊 Same pricing, better intelligence
 
 ### 1. **Deep Code Analysis** 🔍
@@ -159,7 +159,7 @@ Framework: node 14.
 
 ✨ Analysis complete!
 
-Powered by Claude 3.5 Sonnet
+Powered by Claude Sonnet 4.5
 ```
 
 ---
@@ -227,7 +227,7 @@ console.log(fixes.data.fixes);
 **Claude Sonnet 4.5 Pricing:**
 - Input: $3 per million tokens (~750K words)
 - Output: $15 per million tokens
-- Same pricing as 3.5 Sonnet but with better intelligence!
+- Same pricing as previous Sonnet versions but with better intelligence!
 
 **Typical Usage:**
 - One `ai-scan`: ~2000 tokens = $0.006 (less than 1 cent)
@@ -423,7 +423,7 @@ Want to use a different model?
 # Use latest Sonnet 4.5 (default)
 export CLAUDE_MODEL=claude-sonnet-4-5-20250929
 
-# Use previous 3.5 Sonnet (more stable)
+# Use previous Sonnet 3.5 (more stable)
 export CLAUDE_MODEL=claude-3-5-sonnet-20241022
 
 # Use Haiku (faster, cheaper)
