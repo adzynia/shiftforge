@@ -77,13 +77,26 @@ export async function aiScan(options: AIScanOptions) {
       if (aiData.issues && aiData.issues.length > 0) {
         console.log(chalk.bold('\n🔍 AI-Detected Issues:\n'));
         aiData.issues.forEach((issue: any, index: number) => {
-          const severityColor = issue.severity === 'high' ? chalk.red :
-                                issue.severity === 'medium' ? chalk.yellow :
-                                chalk.gray;
-          console.log(`${index + 1}. ${severityColor(issue.severity.toUpperCase())} - ${issue.type}`);
-          console.log(`   ${issue.description}`);
-          if (issue.location) {
-            console.log(chalk.gray(`   Location: ${issue.location}`));
+          // Handle string or object issues
+          if (typeof issue === 'string') {
+            console.log(`${index + 1}. ${issue}`);
+          } else if (typeof issue === 'object' && issue !== null) {
+            const severityColor = issue.severity === 'high' ? chalk.red :
+                                  issue.severity === 'medium' ? chalk.yellow :
+                                  chalk.gray;
+            const severity = issue.severity ? severityColor(issue.severity.toUpperCase()) : 'ISSUE';
+            const type = issue.type || 'general';
+            console.log(`${index + 1}. ${severity} - ${type}`);
+            
+            const description = issue.description || issue.message || JSON.stringify(issue);
+            console.log(`   ${description}`);
+            
+            if (issue.location) {
+              console.log(chalk.gray(`   Location: ${issue.location}`));
+            }
+            if (issue.fix || issue.solution) {
+              console.log(chalk.green(`   Solution: ${issue.fix || issue.solution}`));
+            }
           }
           console.log();
         });
@@ -93,14 +106,37 @@ export async function aiScan(options: AIScanOptions) {
       if (aiData.migrations && aiData.migrations.length > 0) {
         console.log(chalk.bold('🎯 AI-Suggested Migrations:\n'));
         aiData.migrations.forEach((migration: any, index: number) => {
-          console.log(chalk.yellow(`${index + 1}. ${migration.from} → ${migration.to}`));
-          console.log(`   Reason: ${migration.reason}`);
-          console.log(`   Effort: ${chalk.cyan(migration.effort)}`);
-          if (migration.benefits && migration.benefits.length > 0) {
-            console.log(chalk.green('   Benefits:'));
-            migration.benefits.forEach((benefit: string) => {
-              console.log(chalk.green(`     • ${benefit}`));
-            });
+          // Handle string or object migrations
+          if (typeof migration === 'string') {
+            console.log(chalk.yellow(`${index + 1}. ${migration}`));
+          } else if (typeof migration === 'object' && migration !== null) {
+            const from = migration.from || 'current';
+            const to = migration.to || 'target';
+            console.log(chalk.yellow(`${index + 1}. ${from} → ${to}`));
+            
+            if (migration.reason || migration.description) {
+              console.log(`   Reason: ${migration.reason || migration.description}`);
+            }
+            if (migration.effort) {
+              console.log(`   Effort: ${chalk.cyan(migration.effort)}`);
+            }
+            if (migration.priority) {
+              console.log(`   Priority: ${chalk.cyan(migration.priority)}`);
+            }
+            
+            // Benefits
+            if (migration.benefits && Array.isArray(migration.benefits) && migration.benefits.length > 0) {
+              console.log(chalk.green('   Benefits:'));
+              migration.benefits.forEach((benefit: any) => {
+                const benefitText = typeof benefit === 'string' ? benefit : benefit.description || JSON.stringify(benefit);
+                console.log(chalk.green(`     • ${benefitText}`));
+              });
+            }
+            
+            // Show any additional fields
+            if (migration.impact) {
+              console.log(chalk.gray(`   Impact: ${migration.impact}`));
+            }
           }
           console.log();
         });
@@ -109,8 +145,24 @@ export async function aiScan(options: AIScanOptions) {
       // Recommendations
       if (aiData.recommendations && aiData.recommendations.length > 0) {
         console.log(chalk.bold('💡 AI Recommendations:\n'));
-        aiData.recommendations.forEach((rec: string, index: number) => {
-          console.log(chalk.cyan(`${index + 1}. ${rec}`));
+        aiData.recommendations.forEach((rec: any, index: number) => {
+          // Handle both string and object recommendations
+          if (typeof rec === 'string') {
+            console.log(chalk.cyan(`${index + 1}. ${rec}`));
+          } else if (typeof rec === 'object' && rec !== null) {
+            // If it's an object, display it nicely
+            console.log(chalk.cyan(`${index + 1}. ${rec.title || rec.recommendation || 'Recommendation'}`));
+            if (rec.description) {
+              console.log(chalk.gray(`   ${rec.description}`));
+            }
+            if (rec.details) {
+              console.log(chalk.gray(`   Details: ${rec.details}`));
+            }
+            // Fallback: show full object as JSON if structure is different
+            if (!rec.title && !rec.recommendation && !rec.description) {
+              console.log(chalk.gray(`   ${JSON.stringify(rec, null, 2)}`));
+            }
+          }
         });
         console.log();
       }
@@ -118,8 +170,20 @@ export async function aiScan(options: AIScanOptions) {
       // Risks
       if (aiData.risks && aiData.risks.length > 0) {
         console.log(chalk.bold('⚠️  Potential Risks:\n'));
-        aiData.risks.forEach((risk: string, index: number) => {
-          console.log(chalk.red(`${index + 1}. ${risk}`));
+        aiData.risks.forEach((risk: any, index: number) => {
+          // Handle string or object risks
+          if (typeof risk === 'string') {
+            console.log(chalk.red(`${index + 1}. ${risk}`));
+          } else if (typeof risk === 'object' && risk !== null) {
+            const riskText = risk.description || risk.risk || risk.message || JSON.stringify(risk);
+            console.log(chalk.red(`${index + 1}. ${riskText}`));
+            if (risk.severity) {
+              console.log(chalk.gray(`   Severity: ${risk.severity}`));
+            }
+            if (risk.mitigation) {
+              console.log(chalk.yellow(`   Mitigation: ${risk.mitigation}`));
+            }
+          }
         });
         console.log();
       }
@@ -127,8 +191,17 @@ export async function aiScan(options: AIScanOptions) {
       // Next steps
       if (aiResponse.nextSteps && aiResponse.nextSteps.length > 0) {
         console.log(chalk.bold('📋 Next Steps:\n'));
-        aiResponse.nextSteps.forEach((step: string, index: number) => {
-          console.log(chalk.green(`${index + 1}. ${step}`));
+        aiResponse.nextSteps.forEach((step: any, index: number) => {
+          // Handle string or object steps
+          if (typeof step === 'string') {
+            console.log(chalk.green(`${index + 1}. ${step}`));
+          } else if (typeof step === 'object' && step !== null) {
+            const stepText = step.action || step.step || step.description || JSON.stringify(step);
+            console.log(chalk.green(`${index + 1}. ${stepText}`));
+            if (step.priority) {
+              console.log(chalk.gray(`   Priority: ${step.priority}`));
+            }
+          }
         });
         console.log();
       }
