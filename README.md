@@ -369,13 +369,6 @@ MIT License - see [LICENSE](LICENSE) file for details.
 - [Quick Start Guide](QUICKSTART.md) - Get started in 5 minutes
 - [Contributing Guidelines](CONTRIBUTING.md) - How to contribute
 
-## 📞 Contact & Support
-
-- 🐛 [Report Issues](https://github.com/andrii/shiftforge/issues)
-- 💬 [Discussions](https://github.com/andrii/shiftforge/discussions)
-- 📧 Email: andrii@example.com
-- 🔗 Portfolio: [andrii.dev](https://andrii.dev)
-
 ---
 
 **Built as a portfolio project demonstrating advanced TypeScript, AST manipulation, AI integration, and automated code transformation.**
